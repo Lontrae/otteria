@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTTERIA : Les Flux d'Aether — RPG Tactique Aquatique Magitech</title>
+  <meta name="description" content="Téléchargez gratuitement OTTERIA : Les Flux d'Aether — RPG tactique isométrique au tour par tour jouable en Solo ou en Coop 1–4 &amp; PvP. 5 classes, 90 sorts, 5 Actes, 10 Donjons et Endgame Mythique+." />
+  <meta property="og:title" content="OTTERIA : Les Flux d'Aether" />
+  <meta property="og:description" content="RPG tactique isométrique aquatique magitech. 5 classes, 90 sorts, 5 Actes, 10 Donjons, Coop 1–4 &amp; PvP. Gratuit sur Windows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lontrae.github.io/otteria/" />
+  <meta property="og:image" content="https://lontrae.github.io/otteria/assets/backdrops/portgalet_harbor.jpg" />
+  <meta name="theme-color" content="#040b14" />
+  <link rel="icon" type="image/png" href="./assets/logo_otteria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="aether-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Retour en haut">
+        <img src="./assets/logo_otteria.png" alt="Emblème OTTERIA" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">OTTERIA</span>
+          <span class="brand-sub">Les Flux d'Aether</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#jeu">Le Jeu</a>
+        <a href="#classes">Classes</a>
+        <a href="#monde">Monde</a>
+        <a href="#boss">Boss</a>
+        <a href="#installation">Installation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="server-pill" id="nav-server-status" title="Statut du serveur multijoueur Cloudflare">
+          <span class="status-dot"></span>
+          <span class="status-label">Serveur…</span>
+        </div>
+        <a class="btn btn-gold btn-sm download-link" href="https://github.com/Lontrae/otteria/releases/latest/download/Otteria.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>Jouer</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-emblem-wrap">
+          <div class="emblem-halo" aria-hidden="true"></div>
+          <img src="./assets/logo_otteria.png" alt="Logo officiel OTTERIA" class="hero-emblem" />
+        </div>
+
+        <p class="hero-eyebrow">RPG Tactique Isométrique · Gratuit · Windows 10/11</p>
+        <h1 class="hero-title">OTTERIA</h1>
+        <p class="hero-subtitle">Les Flux d'Aether</p>
+        <p class="hero-desc">
+          Commandez une loutre d'élite au cœur d'un monde aquatique magitech.
+          Maîtrisez <strong>90 sorts</strong> en combat tactique, partez en <strong>Coop jusqu'à 4 joueurs</strong>
+          ou défiez vos amis en <strong>PvP</strong>, et partez à la conquête des <strong>6 Galets Sacrés</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <a class="btn btn-play download-link" id="hero-download-btn" href="https://github.com/Lontrae/otteria/releases/latest/download/Otteria.exe" rel="noopener">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
+            <span class="btn-play-text">
+              <strong>JOUER</strong>
+              <small>Télécharger Otteria.exe</small>
+            </span>
+          </a>
+        </div>
+
+        <p class="hero-meta" id="release-meta">
+          <span id="release-version">v1.0.9</span>
+          <span class="meta-sep">•</span>
+          <span id="release-size">~92,7 Mo</span>
+          <span class="meta-sep">•</span>
+          <span>Windows 10/11</span>
+          <span class="meta-sep">•</span>
+          <span>Gratuit &amp; sans installateur</span>
+        </p>
+
+        <div class="hero-sublinks">
+          <a href="#installation" class="sublink">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+            Guide 1er lancement Windows 11
+          </a>
+          <a href="https://github.com/Lontrae/otteria/releases/latest" target="_blank" rel="noopener" class="sublink" id="release-notes-link">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            Notes de mise à jour
+          </a>
+        </div>
+
+        <div class="status-strip">
+          <div class="status-item" id="hero-server-status">
+            <span class="status-dot"></span>
+            <span class="status-label">Serveur Cloudflare 24h/24</span>
+          </div>
+          <div class="status-divider"></div>
+          <div class="status-item">
+            <span class="status-icon" aria-hidden="true">⚔️</span>
+            <span>Coop 1–4 &amp; PvP</span>
+          </div>
+          <div class="status-divider"></div>
+          <div class="status-item">
+            <span class="status-icon" aria-hidden="true">🧭</span>
+            <span>Solo 100 % Hors-Ligne</span>
+          </div>
+          <div class="status-divider"></div>
+          <div class="status-item">
+            <span class="status-icon" aria-hidden="true">🔄</span>
+            <span>MàJ auto intégrée</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#jeu" class="scroll-cue" aria-label="Découvrir le jeu">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- Pillars / Features Section -->
+    <section class="section" id="jeu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">L'Expérience Otteria</span>
+          <h2 class="section-title">Un Tactique Complet, Pensé pour Durer</h2>
+          <p class="section-lead">
+            Inspiré des meilleurs RPG tactiques au tour par tour, avec une identité visuelle peinte à la main
+            et un endgame profond jusqu'aux failles Mythiques+.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card reveal">
+            <div class="card-corner tl"></div><div class="card-corner tr"></div>
+            <div class="card-corner bl"></div><div class="card-corner br"></div>
+            <div class="feature-icon icon-cyan">✦</div>
+            <h3>90 Sorts &amp; Combat Tactique</h3>
+            <p>
+              <strong>2 barres de 9 sorts visibles en permanence</strong>, ligne de vue symétrique,
+              tacle, poussée &amp; collisions, <strong>coup dans le dos +30 %</strong>, pièges invisibles,
+              glyphes élémentaires et invocations mécaniques.
+            </p>
+            <div class="feature-stats">
+              <span>5 Classes</span><span>4 Éléments</span><span>Combos Signatures</span>
+            </div>
+          </article>
+
+          <article class="card feature-card reveal">
+            <div class="card-corner tl"></div><div class="card-corner tr"></div>
+            <div class="card-corner bl"></div><div class="card-corner br"></div>
+            <div class="feature-icon icon-gold">❖</div>
+            <h3>5 Actes, 51 Cartes &amp; 6 Galets</h3>
+            <p>
+              De <strong>Port-Galet</strong> jusqu'aux <strong>Abysses d'Aether</strong> :
+              38 quêtes narratives, une courbe de progression fluide niveau 1 → 100 et le
+              <strong>Prisme d'Aether</strong> pour changer librement d'orientation élémentaire.
+            </p>
+            <div class="feature-stats">
+              <span>51 Cartes</span><span>38 Quêtes</span><span>Niv. 1 → 100</span>
+            </div>
+          </article>
+
+          <article class="card feature-card reveal">
+            <div class="card-corner tl"></div><div class="card-corner tr"></div>
+            <div class="card-corner bl"></div><div class="card-corner br"></div>
+            <div class="feature-icon icon-violet">◈</div>
+            <h3>10 Donjons &amp; Mythique+</h3>
+            <p>
+              Progressez en <strong>Normal</strong>, puis affrontez les donjons <strong>Héroïques (6 salles)</strong>
+              et <strong>Mythiques+ (7 salles)</strong> avec mini-boss, <strong>7 Affixes</strong>,
+              Atelier de forge garanti (<strong>iLvl → 200</strong>) et Maîtrise d'Aether (Parangon 100).
+            </p>
+            <div class="feature-stats">
+              <span>10 Donjons</span><span>7 Affixes</span><span>iLvl → 200</span>
+            </div>
+          </article>
+
+          <article class="card feature-card reveal">
+            <div class="card-corner tl"></div><div class="card-corner tr"></div>
+            <div class="card-corner bl"></div><div class="card-corner br"></div>
+            <div class="feature-icon icon-amber">⚡</div>
+            <h3>Coop 1–4 &amp; PvP Autoritaire</h3>
+            <p>
+              Serveur <strong>Cloudflare 24h/24 déjà préconfiguré</strong> dans le jeu !
+              Créez un groupe jusqu'à 4 amis avec <strong>scaling dynamique</strong> des monstres,
+              discutez en direct et lancez des duels <strong>PvP 1v1 ou 2v2</strong>.
+            </p>
+            <div class="feature-stats">
+              <span>Coop 1–4</span><span>PvP 1v1 / 2v2</span><span>Reconnexion auto</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 5 Classes Showcase -->
+    <section class="section section-alt" id="classes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Choisissez Votre Voie</span>
+          <h2 class="section-title">Les 5 Classes d'Élite</h2>
+          <p class="section-lead">
+            Chaque loutre possède sa propre identité visuelle, ses 18 sorts uniques et sa mécanique signature.
+          </p>
+        </div>
+
+        <div class="class-tabs reveal" role="tablist" aria-label="Sélection des classes" id="class-tabs"></div>
+
+        <div class="class-showcase card reveal" role="tabpanel" id="class-panel" aria-live="polite">
+          <div class="card-corner tl"></div><div class="card-corner tr"></div>
+          <div class="card-corner bl"></div><div class="card-corner br"></div>
+
+          <div class="class-visual">
+            <div class="class-aura" id="class-aura" aria-hidden="true"></div>
+            <div class="pedestal" aria-hidden="true"></div>
+            <img id="class-sprite" src="./assets/sprites/hero_ronin.png" alt="Rônin des Rives" class="class-sprite" />
+            <img id="class-summon-badge" src="./assets/sprites/summon_tourelle.png" alt="Tourelle-Palourde" class="class-summon hidden" />
+          </div>
+
+          <div class="class-info">
+            <div class="class-head">
+              <div>
+                <p class="class-subtitle" id="class-subtitle">Guerrière · Roche &amp; Vapeur</p>
+                <h3 class="class-name" id="class-name">Rônin des Rives</h3>
+              </div>
+              <span class="role-badge" id="class-role">Mêlée / Poussée / Tank</span>
+            </div>
+
+            <div class="elem-row" id="class-elements"></div>
+
+            <div class="signature-box">
+              <div class="sig-label">Mécanique Signature</div>
+              <h4 id="class-sig-name">Pression (0→5)</h4>
+              <p id="class-sig-desc"></p>
+            </div>
+
+            <div class="spell-chips-wrap">
+              <div class="sig-label">Sorts Emblématiques</div>
+              <div class="spell-chips" id="class-spells"></div>
+            </div>
+
+            <div class="stat-bars" id="class-stats"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World & Panoramas -->
+    <section class="section" id="monde">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">5 Biomes · 51 Cartes</span>
+          <h2 class="section-title">Le Monde d'Otteria</h2>
+          <p class="section-lead">
+            Explorez des décors peints à la main, des quais de laiton de Port-Galet aux profondeurs bioluminescentes.
+          </p>
+        </div>
+
+        <div class="world-viewer card reveal">
+          <div class="card-corner tl"></div><div class="card-corner tr"></div>
+          <div class="card-corner bl"></div><div class="card-corner br"></div>
+          <div class="world-stage">
+            <img id="world-img" src="./assets/backdrops/portgalet_harbor.jpg" alt="Port-Galet — Acte 1" class="world-img" />
+            <div class="world-overlay">
+              <span class="world-act-badge" id="world-badge">Acte 1 · Hub Principal</span>
+              <h3 id="world-title">Port-Galet</h3>
+              <p id="world-desc">Cité portuaire en laiton et pierre bleue, berceau des Guildes d'Aether, du grand Zaap et de la Forge de Mémé Palourde.</p>
+            </div>
+          </div>
+          <div class="world-thumbs" id="world-thumbs" role="tablist" aria-label="Décors d'Otteria"></div>
+        </div>
+
+        <!-- 5-Act Roadmap -->
+        <div class="acts-strip reveal">
+          <div class="act-node">
+            <span class="act-num">Acte 1</span>
+            <strong>Port-Galet &amp; Forêt</strong>
+            <small>Niv. 1–20</small>
+          </div>
+          <div class="act-node">
+            <span class="act-num">Acte 2</span>
+            <strong>Marais de Vapeur</strong>
+            <small>Niv. 20–40</small>
+          </div>
+          <div class="act-node">
+            <span class="act-num">Acte 3</span>
+            <strong>Fjords Glacés</strong>
+            <small>Niv. 40–65</small>
+          </div>
+          <div class="act-node">
+            <span class="act-num">Acte 4</span>
+            <strong>Océan des Récifs</strong>
+            <small>Niv. 65–85</small>
+          </div>
+          <div class="act-node">
+            <span class="act-num">Acte 5</span>
+            <strong>Abysses d'Aether</strong>
+            <small>Niv. 85–100+</small>
+          </div>
+        </div>
+
+        <!-- Iconic NPCs -->
+        <div class="npcs-row reveal">
+          <article class="npc-card card">
+            <img src="./assets/npcs/npc_amiral_loutrox.png" alt="Amiral Loutrox" class="npc-img" loading="lazy" />
+            <div>
+              <span class="npc-tag">Mentor · Port-Galet</span>
+              <h3>Amiral Loutrox</h3>
+              <p>Commandant de la flotte fluviale et guide principal de votre quête des 6 Galets Sacrés à travers les 5 Actes.</p>
+            </div>
+          </article>
+          <article class="npc-card card">
+            <img src="./assets/npcs/npc_meme_palourde.png" alt="Mémé Palourde" class="npc-img" loading="lazy" />
+            <div>
+              <span class="npc-tag">Maître Forgeronne</span>
+              <h3>Mémé Palourde</h3>
+              <p>Transformez vos ressources de donjons en panoplies épiques et mythiques, et améliorez votre équipement jusqu'à l'<strong>iLvl 200</strong>.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Bosses Gallery -->
+    <section class="section section-alt" id="boss">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Gardiens des Galets Sacrés</span>
+          <h2 class="section-title">8 Boss &amp; Titans Légendaires</h2>
+          <p class="section-lead">
+            Terrassez-les en solo ou en groupe jusqu'à 4, puis revenez les défier en Héroïque et Mythique+.
+          </p>
+        </div>
+
+        <div class="boss-grid">
+          <article class="boss-card reveal" style="--boss-glow: #34d399;">
+            <span class="boss-act">Acte 1</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_lynx_boss.png" alt="Matriarche Lynx" loading="lazy" /></div>
+            <h3>Matriarche Lynx</h3>
+            <p>Traqueuse des Brumes</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #f59e0b;">
+            <span class="boss-act">Acte 2</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_caiman_boss.png" alt="Krok-Vapeur" loading="lazy" /></div>
+            <h3>Krok-Vapeur</h3>
+            <p>Seigneur des Chaudières</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #38bdf8;">
+            <span class="boss-act">Acte 3</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_ours_boss.png" alt="Givre-Griffe" loading="lazy" /></div>
+            <h3>Givre-Griffe</h3>
+            <p>Ours Souverain des Fjords</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #7dd3fc;">
+            <span class="boss-act">Acte 3</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_morse_boss.png" alt="Morse-Briseur" loading="lazy" /></div>
+            <h3>Morse-Briseur</h3>
+            <p>Titan des Banquises</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #22d3ee;">
+            <span class="boss-act">Acte 4</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_requin_boss.png" alt="Méga-Dent" loading="lazy" /></div>
+            <h3>Méga-Dent</h3>
+            <p>Terreur des Récifs</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #a855f7;">
+            <span class="boss-act">Acte 4</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_murene_boss.png" alt="Murène-Aether" loading="lazy" /></div>
+            <h3>Murène-Aether</h3>
+            <p>Gardienne de l'Atoll</p>
+          </article>
+          <article class="boss-card reveal" style="--boss-glow: #fbbf24;">
+            <span class="boss-act">Acte 5</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_kraken_boss.png" alt="Kraken de Laiton" loading="lazy" /></div>
+            <h3>Kraken de Laiton</h3>
+            <p>Colosse Mécanique</p>
+          </article>
+          <article class="boss-card boss-final reveal" style="--boss-glow: #c084fc;">
+            <span class="boss-act act-final">Boss Final</span>
+            <div class="boss-stage"><img src="./assets/sprites/enemy_orkana_boss.png" alt="Orkana, l'Orque Souveraine" loading="lazy" /></div>
+            <h3>Orkana</h3>
+            <p>L'Orque Souveraine</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation & Windows 11 Guide -->
+    <section class="section" id="installation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Prêt en 30 Secondes</span>
+          <h2 class="section-title">Installation &amp; Premier Lancement</h2>
+          <p class="section-lead">
+            Aucun installateur lourd, aucun compte externe requis : un seul exécutable portable avec mises à jour intégrées.
+          </p>
+        </div>
+
+        <div class="steps-grid reveal">
+          <article class="step-card card">
+            <span class="step-num">1</span>
+            <h3>Téléchargez <code>Otteria.exe</code></h3>
+            <p>Cliquez sur le bouton <strong>Jouer</strong>. Le fichier est téléchargé directement depuis les Releases officielles GitHub.</p>
+          </article>
+          <article class="step-card card">
+            <span class="step-num">2</span>
+            <h3>Autorisez au 1er lancement</h3>
+            <p>Le jeu étant indépendant et gratuit (sans certificat payant), Windows peut afficher un avertissement une seule fois (voir encadré ci-dessous).</p>
+          </article>
+          <article class="step-card card">
+            <span class="step-num">3</span>
+            <h3>Jouez en Solo ou Multijoueur</h3>
+            <p>Le serveur <strong>Cloudflare 24h/24</strong> est déjà préconfiguré. Créez un pseudo + PIN et invitez jusqu'à 3 amis ! Les futures MàJ se font en 2 clics dans le jeu.</p>
+          </article>
+        </div>
+
+        <div class="win11-box reveal">
+          <div class="win11-head">
+            <span class="win11-icon" aria-hidden="true">🛡️</span>
+            <div>
+              <h3>Windows 11 bloque <code>Otteria.exe</code> ? (À faire une seule fois)</h3>
+              <p class="win11-sub">Pourquoi ? Le jeu n'a pas encore de certificat éditeur commercial payant.</p>
+            </div>
+          </div>
+          <div class="win11-options">
+            <div class="win11-opt">
+              <strong>Cas A — SmartScreen classique (« Windows a protégé votre ordinateur »)</strong>
+              <p>Cliquez sur <em>Informations complémentaires</em> → <em>Exécuter quand même</em>. (Si besoin : Clic droit → <em>Propriétés</em> → cochez <em>Débloquer</em>.)</p>
+            </div>
+            <div class="win11-opt win11-opt-important">
+              <strong>Cas B — Windows 11 « Contrôle intelligent des applications »</strong>
+              <p>Ouvre Sécurité Windows → Contrôle des applications et du navigateur → Paramètres du Contrôle intelligent des applications → passe-le sur Désactivé (attention : Windows Defender antivirus et SmartScreen classique restent actifs, mais Windows ne permet de réactiver cette option-là qu’après une réinstallation de Windows).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip card reveal">
+          <span class="controls-label">Raccourcis AZERTY :</span>
+          <div class="keys">
+            <span><kbd>1</kbd>–<kbd>9</kbd> Barre I</span>
+            <span><kbd>A</kbd>–<kbd>O</kbd> Barre II</span>
+            <span><kbd>Espace</kbd> Fin de tour</span>
+            <span><kbd>P</kbd> Personnage &amp; Stuff</span>
+            <span><kbd>H</kbd> Guide complet</span>
+            <span><kbd>F11</kbd> Plein écran</span>
+          </div>
+        </div>
+
+        <div class="bottom-cta reveal">
+          <h2>Prêt à rejoindre Port-Galet ?</h2>
+          <a class="btn btn-play download-link" href="https://github.com/Lontrae/otteria/releases/latest/download/Otteria.exe" rel="noopener">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
+            <span class="btn-play-text">
+              <strong>JOUER MAINTENANT</strong>
+              <small>Otteria.exe · Gratuit · Windows 10/11</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo_otteria.png" alt="Logo OTTERIA" class="footer-logo" />
+        <div>
+          <strong>OTTERIA : Les Flux d'Aether</strong>
+          <small>Jeu indépendant gratuit · <span id="footer-version">v1.0.9</span></small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Lontrae/otteria/releases/latest/download/Otteria.exe" class="download-link" rel="noopener">Télécharger</a>
+        <a href="https://github.com/Lontrae/otteria/releases" target="_blank" rel="noopener">Releases GitHub</a>
+        <a href="#installation">Aide Windows 11</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
