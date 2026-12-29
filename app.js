@@ -396,7 +396,7 @@
         a.href = PERMANENT_DOWNLOAD;
       });
     } catch {
-      // Keep clean default v1.0.17 & permanent link
+      // Keep clean default v1.0.18 & permanent link
     }
   }
 
