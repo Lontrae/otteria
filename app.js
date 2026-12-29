@@ -98,6 +98,20 @@
       img: './assets/backdrops/portgalet_harbor.jpg',
     },
     {
+      id: 'foret_brumes',
+      badge: 'Acte 1 · Donjon de la Matriarche Lynx',
+      title: 'Forêt des Brumes',
+      desc: 'Rivière émeraude baignée de brume dorée, jalonnée de saules centenaires, passerelles en bois et lanternes d’Aether.',
+      img: './assets/backdrops/foret_brumes.jpg',
+    },
+    {
+      id: 'donjon_barrage',
+      badge: 'Donjon · Acte 1',
+      title: 'Grand Barrage Magitech',
+      desc: 'Gorge hydroélectrique monumentale où d’immenses roues de bronze alimentent les conduits turquoise d’Otteria.',
+      img: './assets/backdrops/donjon_barrage.jpg',
+    },
+    {
       id: 'marais_vapeur',
       badge: 'Acte 2 · Donjons Anaconda & Bayou',
       title: 'Marais de Vapeur',
@@ -105,11 +119,25 @@
       img: './assets/backdrops/marais_vapeur.jpg',
     },
     {
+      id: 'fjords_glaces',
+      badge: 'Acte 3 · Donjons Geyser & Ours',
+      title: 'Fjords Glacés',
+      desc: 'Falaises de basalte enneigées sous les aurores boréales, éclairées par des braseros nordiques au bord d’un canal gelé.',
+      img: './assets/backdrops/fjords_glaces.jpg',
+    },
+    {
       id: 'ocean_recifs',
       badge: 'Acte 4 · Donjons Atoll & Requin',
       title: 'Océan des Récifs',
       desc: 'Archipel corallien baigné de turquoise, gardé par des phares en laiton, des épaves anciennes et Méga-Dent.',
       img: './assets/backdrops/ocean_recifs.jpg',
+    },
+    {
+      id: 'abysses_aether',
+      badge: 'Acte 5 · Donjons Kraken & Orque',
+      title: 'Abysses d’Aether',
+      desc: 'Caverne engloutie aux aqueducs antiques, cristaux d’améthyste, engrenages géants et citadelle lumineuse d’Orkana.',
+      img: './assets/backdrops/abysses_aether.jpg',
     },
   ];
 
