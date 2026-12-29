@@ -358,6 +358,8 @@
           heroPill.classList.add('is-online');
           heroPill.querySelector('.status-label').textContent = heroText;
         }
+      } else {
+        throw new Error('unhealthy');
       }
     } catch {
       if (navPill) navPill.querySelector('.status-label').textContent = '24h/24';
@@ -394,7 +396,7 @@
         a.href = PERMANENT_DOWNLOAD;
       });
     } catch {
-      // Keep clean default v1.0.9 & permanent link
+      // Keep clean default v1.0.13 & permanent link
     }
   }
 
