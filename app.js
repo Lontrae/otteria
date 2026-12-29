@@ -53,7 +53,7 @@
       portrait: './assets/portraits/hero_hydromancien_portrait.png',
       sigName: 'Électrocution & Implosion',
       sigDesc: 'Trempe les ennemis avant de les électrocuter (+30%) et fais exploser tous tes glyphes à la commande.',
-      spells: ['Glyphe d’Écume', 'Onde Électrique', 'Implosion des Glyphes', 'Écran d’Écume'],
+      spells: ['Glyphe de Flux', 'Éclair d’Aether', 'Implosion des Flux', 'Égide Prismatique'],
       stats: { Dégâts: 86, Contrôle: 95, Survie: 76, Mobilité: 68 },
     },
     {
@@ -68,7 +68,7 @@
       portrait: './assets/portraits/hero_ombre_portrait.png',
       sigName: 'Marque d’Écume & Dos',
       sigDesc: 'Pose tes pièges en restant invisible, téléporte-toi dans le dos et réduis tes cooldowns par combo.',
-      spells: ['Pas dans le Dos', 'Piège Filet', 'Instinct Tueur', 'Marque d’Écume'],
+      spells: ['Pas dans le Dos', 'Piège Vapeur', 'Instinct du Tueur', 'Marque d’Écume'],
       stats: { Dégâts: 96, Contrôle: 74, Survie: 64, Mobilité: 98 },
     },
     {
@@ -84,7 +84,7 @@
       summon: true,
       sigName: 'Overclock & Tir Synchronisé',
       sigDesc: 'Déploie Tourelle-Palourde, Mini-Loutron et Balise Magnétique puis booste-les et déclenche leurs tirs ensemble.',
-      spells: ['Tourelle-Palourde', 'Mine Vapeur', 'Surcharge Finale', 'Turbo Turbine'],
+      spells: ['Tourelle-Palourde', 'Coquillage Explosif', 'Surcharge Finale', 'Turbo Turbine'],
       stats: { Dégâts: 88, Contrôle: 90, Survie: 78, Mobilité: 72 },
     },
   ];
@@ -114,18 +114,26 @@
   ];
 
   // Mobile Menu
+  const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = document.querySelector('.nav-links');
   if (navToggle && navLinks) {
+    const closeNav = () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
     navToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
     });
     navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', closeNav);
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && navLinks.classList.contains('open')) closeNav();
+    });
+    document.addEventListener('click', (ev) => {
+      if (navLinks.classList.contains('open') && navbar && !navbar.contains(ev.target)) closeNav();
     });
   }
 
@@ -143,13 +151,23 @@
   const spellsEl = document.getElementById('class-spells');
   const statsEl = document.getElementById('class-stats');
 
+  let activeClassIdx = 0;
+  let classSwapTimer = null;
+
   function renderClass(idx, animate = true) {
     const cls = CLASSES_DATA[idx];
     if (!cls) return;
+    if (animate && idx === activeClassIdx) return;
+    activeClassIdx = idx;
+    if (classSwapTimer !== null) {
+      clearTimeout(classSwapTimer);
+      classSwapTimer = null;
+    }
     tabsEl.querySelectorAll('.class-tab').forEach((btn, i) => {
       btn.setAttribute('aria-selected', String(i === idx));
     });
     const apply = () => {
+      classSwapTimer = null;
       spriteEl.src = cls.sprite;
       spriteEl.alt = cls.name;
       summonEl.classList.toggle('hidden', !cls.summon);
@@ -178,7 +196,7 @@
     };
     if (animate) {
       spriteEl.classList.add('swapping');
-      setTimeout(apply, 150);
+      classSwapTimer = setTimeout(apply, 150);
     } else {
       apply();
     }
@@ -207,14 +225,23 @@
   const worldDesc = document.getElementById('world-desc');
 
   if (worldThumbs && worldImg) {
+    let activeWorldIdx = 0;
+    let worldSwapTimer = null;
+
     const selectWorld = (idx) => {
       const w = WORLD_DATA[idx];
-      if (!w) return;
+      if (!w || idx === activeWorldIdx) return;
+      activeWorldIdx = idx;
+      if (worldSwapTimer !== null) {
+        clearTimeout(worldSwapTimer);
+        worldSwapTimer = null;
+      }
       worldThumbs.querySelectorAll('.world-thumb').forEach((b, i) => {
         b.setAttribute('aria-selected', String(i === idx));
       });
       worldImg.classList.add('swapping');
-      setTimeout(() => {
+      worldSwapTimer = setTimeout(() => {
+        worldSwapTimer = null;
         worldImg.src = w.img;
         worldImg.alt = `${w.title} — ${w.badge}`;
         worldBadge.textContent = w.badge;
@@ -235,6 +262,18 @@
       worldThumbs.appendChild(btn);
     });
   }
+
+  // Preload remaining class sprites & world panoramas for instant tab switching
+  window.addEventListener('load', () => {
+    const preloadUrls = [
+      ...CLASSES_DATA.slice(1).map((c) => c.sprite),
+      ...WORLD_DATA.slice(1).map((w) => w.img),
+    ];
+    preloadUrls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  });
 
   // Scroll Reveal
   const revealEls = document.querySelectorAll('.reveal');
@@ -367,7 +406,10 @@
     for (let i = 0; i < COUNT; i++) particles.push(spawn());
     window.addEventListener('resize', resize, { passive: true });
 
+    let rafId = null;
     const tick = (t) => {
+      rafId = null;
+      if (document.hidden) return;
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
         p.x += p.vx + Math.sin(t * 0.0008 + p.phase) * 0.14;
@@ -382,8 +424,18 @@
         ctx.fillStyle = p.gold ? `rgba(245, 207, 122, ${alpha})` : `rgba(56, 211, 238, ${alpha})`;
         ctx.fill();
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+    rafId = requestAnimationFrame(tick);
   }
 })();
